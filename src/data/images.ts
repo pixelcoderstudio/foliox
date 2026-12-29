@@ -1,0 +1,46 @@
+import previews from './previews.json';
+
+export const descriptions = {
+  portrait: 'Monochrome portrait in profile, with horizontal streaks of ink trailing into the background',
+  'portrait-dark': 'Monochrome portrait in profile on a charcoal background',
+  workspace: 'A sunlit design studio with a large monitor and printed posters',
+  sketch: 'A designer mapping a website in pencil',
+  type: 'A selection of cobalt blue Japanese design publications',
+  sculpture: 'A folded translucent red sculpture catching sunlight in a gallery',
+  forma: 'Forma architecture website on a laptop in a concrete studio',
+  'forma-room': 'Sunlight filtering through a warm concrete and oak interior',
+  'forma-card': 'A tactile grey calling card with the Forma wordmark',
+  'forma-house': 'A concrete house framed by pine trees',
+  phase: 'Black over-ear headphones against a vermilion Phase campaign',
+  'phase-model': 'Black-and-white portrait of a listener wearing Phase headphones',
+  'phase-dial': 'Detail of the orange wheel on the headphone housing',
+  'phase-box': 'Angular orange Phase packaging with a striped sphere mark',
+  still: 'Frosted green Still serum bottle in dappled sunlight',
+  'still-model': 'Sunlit face from the Still skincare campaign',
+  'still-water': 'Ripples reflecting sunlight on pale green water',
+  'still-tube': 'Still cartons and a silver skincare tube on a stone surface',
+  orbit: 'Orbit banking app with a balance graph on a tilted phone',
+  'orbit-card': 'Blue and silver Orbit debit cards',
+  'orbit-symbol': 'A twisting glass ring in pale blue',
+  'orbit-logo': 'Striped Orbit mark on blue paper',
+  rush: 'A sprinter in motion against a vermilion backdrop',
+  'rush-track': 'Aerial view of a runner on a curved track',
+  offprint: 'Offprint magazines with a bold masthead on cream paper',
+  'offprint-spread': 'Typographic magazine spread on textured off-white paper',
+  northline: 'Northline masthead over a mountain and a solitary hiker',
+  'northline-gear': 'A climber in an orange shell looking into the mist',
+  ply: 'A bentwood chair photographed against a muted pink background',
+  'ply-detail': 'Close detail of a walnut seat and its chrome frame',
+  intervals: 'A study of intersecting concrete walls in black and white',
+  'intervals-stairs': 'Looking up through a spiral concrete staircase',
+  strata: 'A sculptural stack of amber glass forms',
+  'strata-detail': 'Light refracting through a detail of rippled amber glass',
+  sona: 'The Sona music player screen on a lavender background',
+  'sona-disc': 'A vinyl record peeking out of a purple Sona sleeve',
+  'after-hours': 'Neon yellow-green After Hours music festival posters on a wall',
+  'after-hours-club': 'Silhouettes below bright beams of green light in a music venue',
+};
+
+export type ImageKey = keyof typeof descriptions;
+export const imageURL = (key: ImageKey, small = false) =>
+  `/${small && previews.includes(key) ? 'previews' : 'images'}/${key}.webp`;

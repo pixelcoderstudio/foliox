@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>FolioX</title>
+  <rect width="100" height="100" rx="22" fill="#465BFF"/>
+  <path fill="#fff" transform="translate(12.5 12.5) scale(0.75)" d="M0 0H32Q36 19 50 35Q64 19 68 0H100Q93 30 68 50Q93 70 100 100H68Q64 81 50 65Q36 81 32 100H0Q7 70 32 50Q7 30 0 0Z"/>
+</svg>

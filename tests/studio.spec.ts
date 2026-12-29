@@ -1,0 +1,185 @@
+import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+
+test('play, seek, soundtrack, replay and filtered showreels', async ({ page }) => {
+  await page.goto('/');
+  const launch = page.getByRole('button', { name: /Play showreel/ });
+  await expect(launch).toContainText('00:24');
+  await launch.click();
+  const dialog = page.getByRole('dialog', { name: 'Project showreel' });
+  const title = dialog.locator('.reel-destination a');
+  const slider = dialog.getByRole('slider');
+  await expect(dialog).toBeVisible();
+  await dialog.getByLabel('Pause showreel').click();
+  await expect(title).toHaveText('Forma');
+  await dialog.getByLabel('Next chapter').click();
+  await expect(title).toHaveText('Phase');
+  await page.keyboard.press('ArrowLeft');
+  await expect(title).toHaveText('Forma');
+  await slider.fill('13.5');
+  await expect(title).toHaveText('Orbit');
+  await expect(dialog.locator('.reel-film')).toHaveAttribute('data-shot', 'opening');
+  await slider.fill('15');
+  await expect(dialog.locator('.reel-film')).toHaveAttribute('data-shot', 'cover');
+  await slider.fill('17');
+  await expect(dialog.locator('.reel-film')).toHaveAttribute('data-shot', 'details');
+  await dialog.getByRole('button', { name: 'Soundtrack' }).click();
+  await dialog.getByLabel('Resume showreel').click();
+  await expect
+    .poll(() =>
+      dialog
+        .locator('audio')
+        .evaluate((track) => track instanceof HTMLAudioElement && !track.paused && track.currentTime > 16),
+    )
+    .toBeTruthy();
+  await page.keyboard.press('k');
+  await expect(dialog.getByLabel('Resume showreel')).toBeVisible();
+  await slider.fill('24');
+  await dialog.getByLabel('Replay showreel').click();
+  await expect(title).toHaveText('Forma');
+  await page.keyboard.press('Escape');
+  await expect(launch).toBeFocused();
+  await expect(page.locator('audio')).toHaveCount(0);
+
+  await page.goto('/work?category=Branding');
+  await expect(launch).toContainText('00:12');
+  await launch.click();
+  await expect(title).toHaveText('Phase');
+  await dialog.getByLabel('Next chapter').click();
+  await title.click();
+  await expect(page.locator('h1')).toHaveText('After Hours');
+  await page.getByText('Back to work').click();
+  await expect(page.locator('.project-card')).toHaveCount(2);
+});
+
+test('cover thumbnails, gallery shortcuts, zoom and quick view links', async ({ page }) => {
+  await page.goto('/');
+  const thumb = page.getByLabel('Preview Forma image 3');
+  await thumb.click();
+  await expect(thumb).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.project-link img').first()).toHaveAttribute('src', '/images/forma-card.webp');
+  await page.getByLabel('Quick view Forma').click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/forma-card.webp');
+  await dialog.getByLabel('Zoom in').click();
+  await expect(dialog.getByLabel('Reset zoom')).toHaveText('150%');
+  await page.keyboard.press('+');
+  await expect(dialog.getByLabel('Reset zoom')).toHaveText('225%');
+  await page.keyboard.press('0');
+  await expect(dialog.getByLabel('Reset zoom')).toHaveText('100%');
+  await dialog.getByLabel('Magnify image').click();
+  await expect(dialog.getByLabel('Reset zoom')).toHaveText('220%');
+  await dialog.getByLabel(/Show image 2/).click();
+  await expect(dialog.getByLabel('Reset zoom')).toHaveText('100%');
+  await expect(dialog.locator('img')).toHaveAttribute('src', '/images/forma-house.webp');
+  await dialog.getByRole('link', { name: 'Open Forma case study' }).click();
+  await expect(page.locator('.case-page h1')).toHaveText('Forma');
+  await expect(dialog).not.toBeVisible();
+});
+
+test('portfolio search by shortcut, arrows and menu on mobile', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('h1').waitFor();
+  await page.keyboard.press('Control+k');
+  const search = page.getByLabel('Search portfolio');
+  await expect(search).toBeFocused();
+  await search.fill('northline');
+  await search.press('ArrowDown');
+  await expect(page.locator('.search-links a').first()).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('h1')).toHaveText('Northline');
+  await page.setViewportSize({ width: 360, height: 800 });
+  await page.getByRole('button', { name: 'Open menu' }).click();
+  await search.fill('zzz-no-match');
+  await expect(page.getByRole('dialog')).toContainText('No matches');
+  await page.getByRole('button', { name: 'Clear search' }).click();
+  await expect(page.getByRole('dialog').getByText('Experience')).toBeVisible();
+  await search.fill('a useful first critique');
+  await search.press('Enter');
+  await expect(page.locator('h1')).toHaveText('A useful first critique');
+});
+
+test('selected references flow from a case study into a local brief', async ({ page }) => {
+  await page.goto('/work');
+  await page.getByLabel('Save Orbit to favorites').click();
+  await page.locator('.project-link[href="/work/phase"]').click();
+  await page.getByText('Start a similar project').click();
+  await expect(page.getByLabel('Project type')).toHaveValue('Brand Identity');
+  await expect(page.locator('.reference-list')).toContainText('Phase');
+  await page.getByText('Edit selection').click();
+  const choices = page.locator('.picker-list button');
+  await expect(choices.first()).toContainText('Orbit');
+  await choices.first().click();
+  await choices.filter({ hasText: 'Forma' }).click();
+  await expect(choices.filter({ hasText: 'Sona' })).toBeDisabled();
+  await page.getByText('Apply selection').click();
+  await page.getByLabel('Remove Forma from brief').click();
+  await page.getByLabel('Name', { exact: true }).fill('Jo');
+  await page.getByLabel('Email', { exact: true }).fill('jo@example.com');
+  await page.getByLabel('Project timeline').selectOption('Flexible');
+  await page.getByLabel('Estimated budget').selectOption('Not sure yet');
+  await page.getByLabel('Project description').fill('The world of my brand is changing.');
+  await page.getByText('Submit inquiry').click();
+  await expect(page.locator('.demo-confirmation .reference-list li')).toHaveCount(2);
+  const waiting = page.waitForEvent('download');
+  await page.getByText('Download brief').click();
+  const download = await waiting;
+  const content = await readFile(await download.path(), 'utf8');
+  expect(content).toContain('/work/phase');
+  expect(content).toContain('/work/orbit');
+  expect(content).not.toContain('/work/forma');
+  await page.getByText('Start over').click();
+  await expect(page.locator('.reference-list')).toHaveCount(0);
+});
+
+test('local portrait, mobile preview, feature order and settings transfer', async ({ page }) => {
+  await page.goto('/customize');
+  await page.getByRole('button', { name: 'Mobile preview' }).click();
+  await expect(page.locator('.preview-narrow')).toBeVisible();
+  const uploader = page.getByLabel('Portrait image');
+  await uploader.setInputFiles('README.md');
+  await expect(page.getByRole('alert')).toContainText('JPEG');
+  await uploader.setInputFiles('public/images/phase-model.webp');
+  await page.getByLabel('Portrait zoom').fill('1.5');
+  await page.locator('.crop-stage').press('Shift+ArrowRight');
+  await page.getByRole('button', { name: 'Use portrait' }).click();
+  await page.getByLabel('Black and white').uncheck();
+  await page.getByLabel('Ink orbit').uncheck();
+  await page.getByRole('button', { name: 'Desktop preview' }).click();
+  await expect(page.locator('.personal-frame img')).toHaveAttribute('src', /^data:image/);
+  await expect(page.locator('.preview-plane .orbit')).toHaveCount(0);
+  await page.locator('.featured-editor summary').click();
+  await page.getByLabel('Move Phase up').click();
+  await page.getByLabel('Add a featured project').selectOption('rush');
+  await expect(page.locator('.featured-editor li').first()).toContainText('Rush Athletics');
+  await page.getByLabel('Unfeature Forma').click();
+  await page.getByRole('button', { name: /Play showreel/ }).click();
+  await expect(page.locator('.reel-destination')).toContainText('Rush Athletics');
+  await page.keyboard.press('Escape');
+  await page.getByText('Transfer settings').click();
+  const waiting = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Export settings' }).click();
+  const file = await waiting;
+  const path = await file.path();
+  const data = JSON.parse(await readFile(path, 'utf8'));
+  expect(data.profile.portrait.zoom).toBe(1.5);
+  expect(data.profile.portrait.x).toBe(60);
+  expect(data.featured).toEqual(['rush', 'phase', 'orbit', 'still']);
+  expect(data.favorites).toBeUndefined();
+  await page.reload();
+  await page.getByText('Transfer settings').click();
+  const loader = page.getByLabel('FolioX settings file');
+  await loader.setInputFiles('package.json');
+  await expect(page.getByRole('alert')).toContainText('valid FolioX settings');
+  await loader.setInputFiles(path);
+  await page.getByRole('button', { name: 'Load draft' }).click();
+  await expect(page.locator('.live-preview')).toContainText('Unsaved changes');
+  await page.getByText('Save changes').click();
+  await page.goto('/');
+  await expect(page.locator('.personal-frame img')).toHaveCSS('scale', '1.5');
+  await expect(page.locator('.featured-card').first()).toHaveAttribute('data-slug', 'rush');
+  await page.goto('/customize');
+  await page.getByText('Reset demo content').click();
+  await page.getByText('Restore defaults').click();
+  await expect(page.locator('.personal-frame')).toHaveCount(0);
+});

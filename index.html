@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Resolve the inline build's media from the root, even on direct case-study links. -->
+    <base href="/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="author" content="PixelCoderStudio" />
+    <meta name="application-name" content="FolioX" />
+    <meta name="apple-mobile-web-app-title" content="FolioX" />
+    <meta
+      name="description"
+      content="FolioX, the independent design and development portfolio of Alex Morgan. Explore selected work, services and studio notes."
+    />
+    <meta name="theme-color" content="#f7f6f2" />
+    <link rel="icon" href="/favicon.ico" type="image/x-icon" sizes="32x32" vite-ignore />
+    <link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" vite-ignore />
+    <link rel="icon" id="foliox-icon" href="/favicon.svg" type="image/svg+xml" sizes="any" vite-ignore />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" vite-ignore />
+    <link rel="mask-icon" href="/foliox.svg" color="#465BFF" vite-ignore />
+    <link rel="manifest" href="/site.webmanifest" vite-ignore />
+    <title>FolioX | Alex Morgan, Creative Designer &amp; Developer</title>
+    <meta property="og:site_name" content="FolioX" />
+    <meta property="og:title" content="FolioX | Alex Morgan, Creative Designer &amp; Developer" />
+    <meta
+      property="og:description"
+      content="Explore selected projects, digital design services and studio notes from Alex Morgan."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="%VITE_SITE_ORIGIN%/foliox-cover.jpg" vite-ignore />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="FolioX wordmark and a monochrome portrait with an electric blue ink orbit"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      try {
+        if (localStorage.getItem('foliox.theme') === '"dark"') {
+          document.documentElement.dataset.theme = 'dark';
+          document.documentElement.style.backgroundColor = '#181818';
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

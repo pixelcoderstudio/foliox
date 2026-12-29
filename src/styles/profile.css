@@ -1,0 +1,304 @@
+.about-heading {
+  padding-block: clamp(60px, 6.2vw, 120px) clamp(42px, 4.65vw, 90px);
+}
+.about-heading .kicker {
+  margin-bottom: 2em;
+  overflow-wrap: anywhere;
+}
+.about-heading h1 {
+  font-size: clamp(70px, 10.8vw, 210px);
+  overflow-wrap: anywhere;
+}
+.about-lead {
+  margin-top: clamp(30px, 3.5vw, 68px);
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 4vw;
+}
+.about-lead p {
+  max-width: 47ch;
+  overflow-wrap: anywhere;
+}
+.about-lead > div {
+  display: flex;
+  align-items: center;
+  gap: 2.2vw;
+}
+.about-wide {
+  width: 100%;
+  aspect-ratio: 2.35;
+  object-position: center 55%;
+}
+.about-story {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  gap: var(--gap);
+}
+.about-story h2 {
+  padding-top: 6px;
+  overflow-wrap: anywhere;
+}
+.about-story .subheading {
+  font-size: clamp(32px, 3.5vw, 72px);
+  max-width: 34ch;
+  line-height: 1.1;
+  letter-spacing: -0.037em;
+}
+.story-copy {
+  margin-top: clamp(36px, 3.6vw, 70px);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+.statement-section {
+  background: #171717;
+  color: #f7f6f2;
+}
+.statement-section .kicker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.statement-section .asterisk {
+  width: 2.4em;
+  height: 2.4em;
+  animation: rotate 34s linear infinite;
+}
+.statement-section h2 + p:not(.body-copy) {
+  margin-top: 0.8em;
+  font: 500 clamp(42px, 5.7vw, 108px) / 1.06 var(--font-display);
+  max-width: 26ch;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.studio-intro {
+  display: grid;
+  grid-template-columns: 0.86fr 1fr;
+  gap: 8vw;
+  align-items: center;
+}
+.studio-intro img {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.studio-intro h2 {
+  font: 510 clamp(32px, 3.65vw, 73px) / 1.08 var(--font-display);
+  letter-spacing: -0.042em;
+  margin: 0.9em 0 0.54em;
+  text-wrap: balance;
+}
+.studio-intro .body-copy {
+  max-width: 47ch;
+  color: #c9c8c4;
+}
+.studio-intro .text-link {
+  margin-top: 1.8em;
+}
+.studio-intro .text-link:hover {
+  color: #b7b5af;
+}
+.about-interests {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 8vw;
+  align-items: center;
+}
+.about-interests p {
+  margin: 1.5em 0;
+  max-width: 43ch;
+}
+
+/* Client notes */
+.testimonial-feature {
+  background-color: var(--tint);
+  background-color: color-mix(in srgb, var(--accent) 11%, var(--surface));
+}
+.testimonial-body {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  gap: var(--gap);
+  padding-block: var(--section);
+}
+.quote-label {
+  padding-top: 8px;
+}
+.quote-label .sample-note {
+  margin: 10px 0 0;
+  color: var(--graphite);
+}
+.quote-label .text-link {
+  margin-top: 32px;
+}
+.quote-stage {
+  position: relative;
+}
+.quote-stage blockquote {
+  font:
+    italic clamp(37px, 4.05vw, 75px) / 1.13 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: -0.04em;
+  text-wrap: pretty;
+}
+.quote-stage figcaption {
+  margin-top: clamp(36px, 4.3vw, 76px);
+  padding-right: 175px;
+}
+:is(.testimonial-feature, .testimonial-entry) figcaption {
+  display: grid;
+  gap: 3px;
+  font-size: clamp(14px, 1.1vw, 20px);
+}
+:is(.testimonial-feature, .testimonial-entry) figcaption strong {
+  font-weight: 620;
+  font-size: 1.1em;
+}
+:is(.testimonial-feature, .testimonial-entry) figcaption span {
+  color: var(--graphite);
+}
+:is(.testimonial-feature, .testimonial-entry) figcaption a {
+  white-space: nowrap;
+}
+:is(.testimonial-feature, .testimonial-entry) figcaption a:hover {
+  color: var(--accent-ink);
+}
+:is(.testimonial-feature, .testimonial-entry) figcaption svg {
+  display: inline;
+  margin: -0.15em 0 0 3px;
+}
+.slider-navigation {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.slider-navigation span {
+  margin-right: 8px;
+}
+.slider-navigation .icon-button {
+  border-color: currentColor;
+}
+.slider-navigation .icon-button:hover {
+  border-color: var(--ink);
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 6vw;
+}
+.testimonial-entry {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+  justify-content: space-between;
+  padding-block: clamp(34px, 4vw, 84px);
+  border-top: 1px solid var(--line);
+}
+.testimonial-entry blockquote {
+  font-size: clamp(21px, 1.8vw, 34px);
+  line-height: 1.41;
+  letter-spacing: -0.035em;
+  text-wrap: pretty;
+}
+
+@media (max-width: 960px) {
+  .about-lead {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .studio-intro {
+    gap: 5vw;
+  }
+  .studio-intro img {
+    aspect-ratio: 0.75;
+  }
+  .about-story {
+    grid-template-columns: 0.6fr 2fr;
+  }
+  .story-copy {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-body {
+    grid-template-columns: 0.85fr 2fr;
+  }
+  .quote-stage figcaption {
+    padding: 0;
+  }
+  .slider-navigation {
+    position: static;
+    margin-top: 32px;
+  }
+}
+@media (max-width: 700px) {
+  .about-heading {
+    padding-block: 46px 36px;
+  }
+  .about-heading .kicker {
+    margin-bottom: 1.6em;
+  }
+  .about-heading h1 {
+    font-size: clamp(52px, 13vw, 72px);
+  }
+  .about-lead {
+    gap: 26px;
+  }
+  .about-lead > div {
+    gap: 22px;
+    flex-wrap: wrap;
+  }
+  .about-wide {
+    aspect-ratio: 1.26;
+  }
+  .about-story,
+  .studio-intro,
+  .about-interests,
+  .testimonial-body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .studio-intro img {
+    grid-row: 2;
+    aspect-ratio: 1.3;
+  }
+  .statement-section h2 + p:not(.body-copy) {
+    font-size: clamp(33px, 8.5vw, 46px);
+  }
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-entry {
+    gap: 24px;
+  }
+  .testimonial-body {
+    position: relative;
+  }
+  .quote-label {
+    padding-top: 0;
+  }
+  .quote-label .text-link {
+    bottom: calc(var(--section) + 4px);
+    position: absolute;
+    right: 0;
+    font-size: 13px;
+    z-index: 1;
+  }
+  .quote-label .sample-note {
+    margin-top: 5px;
+  }
+  .quote-stage blockquote {
+    font-size: clamp(29px, 7.4vw, 39px);
+  }
+  .slider-navigation {
+    gap: 8px;
+  }
+}
+@media (max-width: 360px) {
+  .quote-label .text-link {
+    position: static;
+    margin-top: 16px;
+  }
+}
